@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Antecedente Médico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background-color: #0d6efd;
+            color: white;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        .btn {
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #0d6efd;
+        }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+
+        .form-control, .form-select, textarea {
+            border-radius: 8px;
+        }
+
+        textarea {
+            resize: none;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+
+<div class="container mt-5 mb-5">
+    <div class="card mx-auto" style="max-width: 650px;">
+        <div class="card-header text-center">
+            <i class="bi bi-clipboard2-pulse-fill me-2"></i>
+            Registrar Antecedente Médico
+        </div>
+
+        <div class="card-body p-4">
+            <form th:action="@{/antecedentes/guardar}" th:object="${antecedente}" method="post">
+                <input type="hidden" th:field="*{historiaClinica.idHistoria}" />
+
+                <div class="mb-3">
+                    <label class="form-label">Tipo de Antecedente</label>
+                    <select th:field="*{tipo}" class="form-select" required>
+                        <option value="">-- Seleccione --</option>
+                        <option value="ALERGIAS">Alergias</option>
+                        <option value="ENFERMEDADES_PREVIAS">Enfermedades Previas</option>
+                        <option value="CIRUGIAS">Cirugías</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea th:field="*{descripcion}" class="form-control" rows="4"
+                              placeholder="Describa el antecedente médico del paciente..." required></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <a th:href="@{/pacientes}" class="btn btn-secondary me-2">
+                        <i class="bi bi-arrow-left-circle"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save-fill"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
