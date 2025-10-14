@@ -95,7 +95,10 @@
                                th:classappend="${paciente.estado.name() == 'ACTIVO'} ? 'btn btn-danger btn-sm' : 'btn btn-primary btn-sm'"
                                th:text="${paciente.estado.name() == 'ACTIVO'} ? 'Desactivar' : 'Activar'">
                             </a>
-                            <a th:href="@{'/antecedentes/nuevo/' + ${paciente.idPaciente}}" class="btn btn-success btn-sm">
+                            <a th:href="@{'/antecedentes/nuevo/' + ${paciente.idPaciente}}"
+                               th:classappend="${paciente.estado.name() != 'ACTIVO'} ? ' disabled' : ''"
+                               class="btn btn-success btn-sm"
+                               th:attr="aria-disabled=${paciente.estado.name() != 'ACTIVO'}">
                                 <i class="bi bi-journal-plus"></i> Registrar Antecedente
                             </a>
                             <a th:href="@{'/antecedentes/ver/' + ${paciente.idPaciente}}" class="btn btn-info btn-sm text-white">

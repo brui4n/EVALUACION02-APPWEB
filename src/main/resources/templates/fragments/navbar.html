@@ -2,30 +2,46 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
+        /* Navbar con color principal de la app */
         .navbar {
+            background-color: #0d6efd; /* mismo azul de la tabla */
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
         }
 
         .navbar-brand {
             font-weight: 700;
-            font-size: 1.4rem;
-            letter-spacing: 0.5px;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .navbar-brand:hover {
+            color: #dcdcdc;
         }
 
         .nav-link {
-            transition: color 0.3s, background-color 0.3s;
-            border-radius: 8px;
-            margin-right: 8px;
-            padding: 8px 14px;
+            color: #fff !important;
+            border-radius: 0.5rem;
+            padding: 8px 15px;
+            margin-right: 5px;
+            transition: all 0.3s ease;
         }
 
         .nav-link:hover {
-            background-color: #495057;
-            color: #f8f9fa;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .btn-logout {
+            border-radius: 0.5rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #dc3545;
+            color: #fff;
         }
 
         .search-box input {
@@ -36,13 +52,17 @@
 
         .search-box input:focus {
             box-shadow: none;
-            border-color: #0d6efd;
+            border-color: #fff;
+        }
+
+        .search-box button {
+            border-radius: 20px;
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4" th:fragment="navbar">
+<nav class="navbar navbar-expand-lg navbar-dark" th:fragment="navbar" style="background-color: #0d6efd !important;">
     <div class="container-fluid">
         <a class="navbar-brand" href="#" th:text="${appName}">🏥 Hospital</a>
 
@@ -53,25 +73,24 @@
         </button>
 
         <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center">
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/pacientes}">Pacientes</a>
+                    <a class="nav-link" th:href="@{/pacientes}"><i class="bi bi-people-fill"></i> Pacientes</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/citas}">Citas Médicas</a>
+                    <a class="nav-link" th:href="@{/citas}"><i class="bi bi-calendar-check-fill"></i> Citas Médicas</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/medicos}">Médicos</a>
+                    <a class="nav-link" th:href="@{/medicos}"><i class="bi bi-person-badge-fill"></i> Médicos</a>
                 </li>
                 <li class="nav-item">
-                    <a href="/logout" class="btn btn-danger">Cerrar sesión</a>
+                    <a href="/logout" class="btn btn-danger ms-2"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a>
                 </li>
             </ul>
 
-            <!-- Buscador opcional en la barra -->
-            <form class="d-flex search-box" role="search">
+            <form class="d-flex" role="search">
                 <input class="form-control me-2" type="search" placeholder="Buscar..." aria-label="Buscar">
-                <button class="btn btn-outline-light" type="submit">Buscar</button>
+                <button class="btn btn-outline-light" type="submit"><i class="bi bi-search"></i></button>
             </form>
         </div>
     </div>
